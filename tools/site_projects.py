@@ -3,7 +3,7 @@
 next-project chain. Unlaunched projects stay out of this list (and out of the repo).
 """
 
-ORDER = ['aiff-26', 'amea', 'onemajlis', 'pegasus-interiors', 'colorwaves', 'ajyad', 'i-mac-academy', 'onims',
+ORDER = ['aiff-26', 'wataniya', 'amea', 'onemajlis', 'pegasus-interiors', 'colorwaves', 'ajyad', 'i-mac-academy', 'onims',
          'reclaim-and-renew', 'dreams-pharmacy', 'gurasar']
 
 CARDS = {
@@ -11,6 +11,10 @@ CARDS = {
                     chips=['Creative Direction', 'Event Branding', 'Print Consultation'],
                     desc='Arewa Islamic Finance Forum 2026: the full visual presence of a five-day forum, from the social campaign to the stage, the venue and every printed piece.',
                     alt='The AIFF \u201926 agenda booklet on green: the Agenda cover and the thank-you back page'),
+    'wataniya': dict(name='Wataniya', rt='UI/UX Design', year='2026', filter='ui-ux',
+                     chips=['UI/UX Design', 'App Design', 'Dashboard Design'],
+                     desc='A system UI revamp, end to end: the customer and rider apps, the distributor dashboards and admin console, and the landing page.',
+                     alt='The Wataniya landing page: Run your distribution network on Wataniya, with the operations dashboard'),
     'amea': dict(name='AMEA', rt='Website Design &amp; Development', year='', filter='web-design',
                  chips=['Web Design', 'Frontend Development', 'Forms &amp; Email'],
                  desc='The old site was down. We rebuilt amea.ng end to end, from frontend development to the forms and email behind it.',

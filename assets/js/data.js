@@ -52,6 +52,8 @@ window.GC = (function () {
   const PROJECTS = [
     { slug: 'aiff-26', name: 'AIFF ’26', category: 'Event Branding', filter: 'event-branding', year: '2026',
       summary: 'Arewa Islamic Finance Forum 2026: the full visual presence of a five-day forum, from the social campaign to the stage, the venue and every printed piece.' },
+    { slug: 'wataniya', name: 'Wataniya', category: 'UI/UX Design', filter: 'ui-ux', year: '2026',
+      summary: 'A system UI revamp, end to end: the customer and rider apps, the distributor dashboards and admin console, and the landing page.' },
     { slug: 'amea', name: 'AMEA', category: 'Website Design & Development', filter: 'web-design', year: '',
       summary: 'The old site was down. We rebuilt amea.ng end to end, from frontend development to the forms and email behind it.' },
     { slug: 'onemajlis', name: 'OneMajlis', category: 'UI/UX Design & Rebranding', filter: 'ui-ux', year: '2025',
