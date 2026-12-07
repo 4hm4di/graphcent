@@ -98,7 +98,7 @@ def pages():
 
 nxt, nxt_name = next_of(SLUG)
 
-SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/hero.webp", "The Cashless web app dashboard on a laptop, with the Dollar Cards screen on a phone in front", eager=True, extra=' fetchpriority="high"')}</div></div></div></section>
+SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/hero.webp", "The Cashless landing page on a tablet: Money that moves with you", eager=True, extra=' fetchpriority="high"')}</div></div></div></section>
 
 <section class="sect"><div class="wrap"><div class="split">
 <div class="rv" style="display:grid;gap:clamp(28px,3.6vw,52px)">
@@ -143,13 +143,13 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 
 <section class="sect dark"><div class="wrap">
 <div class="cs-head"><div><p class="eyebrow">03 &nbsp;Web app</p><h2 class="dm rv">THE SAME APP,<br>ON A BIG SCREEN.</h2></div></div>
+<div class="proj" style="margin-bottom:clamp(28px,4vw,56px)"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/mockup-laptop.webp", "The Cashless web app dashboard on a laptop, with the Dollar Cards screen on a phone in front")}</div></div>
 {viewer()}
 </div></section>
 
 <section class="sect"><div class="wrap"><div class="cs-devices" data-devices data-device="desktop">
 <div class="cs-head"><div><p class="eyebrow">04 &nbsp;Landing page</p><h2 class="dm rv">BUILT FROM<br>THE REAL APP.</h2></div>
 <div class="cs-tools"><div class="filters" role="group" aria-label="Choose a screen size"><button type="button" data-device-btn="desktop" aria-pressed="true">Desktop</button><button type="button" data-device-btn="tablet" aria-pressed="false">Tablet</button><button type="button" data-device-btn="mobile" aria-pressed="false">Mobile</button></div></div></div>
-<div class="proj" style="margin-bottom:clamp(28px,4vw,56px)"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/mockup-tablet.webp", "The Cashless landing page on a tablet: Money that moves with you")}</div></div>
 <div class="cs-frame"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><b></b><b></b><b></b><span>Cashless landing page</span></div>
 <div class="cs-screen" tabindex="0" role="region" aria-label="Cashless landing page preview, scroll to explore">{pages()}</div></div></div>
 <p class="cs-hint"><span>Scroll inside the screen</span><button type="button" class="btn btn-ghost btn-sm" data-autoplay aria-pressed="false">Auto-scroll</button></p>
