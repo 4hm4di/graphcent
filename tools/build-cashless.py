@@ -98,7 +98,7 @@ def pages():
 
 nxt, nxt_name = next_of(SLUG)
 
-SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/hero.webp", "Cashless landing page hero: Money that moves with you, with three dollar cards over the app on a phone", eager=True, extra=' fetchpriority="high"')}</div></div></div></section>
+SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/hero.webp", "The Cashless web app dashboard on a laptop, with the Dollar Cards screen on a phone in front", eager=True, extra=' fetchpriority="high"')}</div></div></div></section>
 
 <section class="sect"><div class="wrap"><div class="split">
 <div class="rv" style="display:grid;gap:clamp(28px,3.6vw,52px)">
@@ -106,7 +106,7 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 <div><h2 class="ds" style="margin-bottom:14px">The approach</h2><p class="lede" style="max-width:62ch">One account, two currencies. A single switch moves the whole app between the Naira and Dollar accounts, so sending, paying bills and funding a dollar card all work the same way. The landing page uses the app&rsquo;s real components rather than pictures of them, so the site and the product can never drift apart.</p></div>
 </div>
 <div class="rv"><h3 class="small" style="margin-bottom:16px">Scope</h3><ol class="cs-scope">
-<li><i>01</i><b>Brand identity</b><span>The mark, logo, colours and a loader that animates the mark.</span></li>
+<li><i>01</i><b>Brand identity</b><span>January 2025: the mark, logo and colours. Later, a loader that animates the mark.</span></li>
 <li><i>02</i><b>App design</b><span>Every screen and the design system in Figma, from sign-up and BVN checks to cards, bills and rewards.</span></li>
 <li><i>03</i><b>Web app frontend</b><span>React and TypeScript, phone to desktop, light and dark, ready for the client&rsquo;s backend team.</span></li>
 <li><i>04</i><b>Dollar cards &amp; stablecoins</b><span>Virtual USD cards and a USDT and USDC wallet in cold storage, next to the naira.</span></li>
@@ -149,6 +149,7 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 <section class="sect"><div class="wrap"><div class="cs-devices" data-devices data-device="desktop">
 <div class="cs-head"><div><p class="eyebrow">04 &nbsp;Landing page</p><h2 class="dm rv">BUILT FROM<br>THE REAL APP.</h2></div>
 <div class="cs-tools"><div class="filters" role="group" aria-label="Choose a screen size"><button type="button" data-device-btn="desktop" aria-pressed="true">Desktop</button><button type="button" data-device-btn="tablet" aria-pressed="false">Tablet</button><button type="button" data-device-btn="mobile" aria-pressed="false">Mobile</button></div></div></div>
+<div class="proj" style="margin-bottom:clamp(28px,4vw,56px)"><div class="frame rv" style="aspect-ratio:auto">{img(f"{REL}/mockup-tablet.webp", "The Cashless landing page on a tablet: Money that moves with you")}</div></div>
 <div class="cs-frame"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><b></b><b></b><b></b><span>Cashless landing page</span></div>
 <div class="cs-screen" tabindex="0" role="region" aria-label="Cashless landing page preview, scroll to explore">{pages()}</div></div></div>
 <p class="cs-hint"><span>Scroll inside the screen</span><button type="button" class="btn btn-ghost btn-sm" data-autoplay aria-pressed="false">Auto-scroll</button></p>

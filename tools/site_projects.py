@@ -18,7 +18,7 @@ CARDS = {
     'cashless': dict(name='Cashless', rt='Brand Identity &amp; UI/UX', year='2026', filter='ui-ux',
                      chips=['Brand Identity', 'UI/UX Design', 'Frontend Development'],
                      desc='A fintech app for Nigeria: naira, dollars and stablecoins in one account. The brand and the product, designed end to end, with the web app and landing page built by us.',
-                     alt='The Cashless web app dashboard with the Dollar account and dollar cards on two phones'),
+                     alt='The Cashless web app dashboard on a laptop, with the Dollar Cards screen on a phone'),
     'amea': dict(name='AMEA', rt='Website Design &amp; Development', year='', filter='web-design',
                  chips=['Web Design', 'Frontend Development', 'Forms &amp; Email'],
                  desc='The old site was down. We rebuilt amea.ng end to end, from frontend development to the forms and email behind it.',
