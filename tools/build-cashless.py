@@ -42,8 +42,8 @@ TOP = '65.48 8.25 65.48 40.84 56.47 35.53 23.86 16.3 0 30.37 0 19.9 14.99 11.06 
 BOTTOM = '0 77.91 0 45.31 9.01 50.63 41.63 69.86 65.48 55.79 65.48 66.25 50.5 75.09 41.63 80.32 32.75 75.09 9.01 61.09 9.01 72.75 22.86 80.92 13.99 86.16 9.01 83.22 0 77.91'
 
 
-def mark(color):
-    return (f'<svg class="cl-mark" viewBox="0 0 65.48 86.16" aria-hidden="true"><g class="s">'
+def mark(color, still=False):
+    return (f'<svg class="cl-mark{" still" if still else ""}" viewBox="0 0 65.48 86.16" aria-hidden="true"><g class="s">'
             f'<polygon class="t" points="{TOP}" fill="{color}"/><polygon class="b" points="{BOTTOM}" fill="{color}"/></g></svg>')
 
 
@@ -126,8 +126,8 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 <div data-anim>
 <div class="cs-loaders">
 <figure class="cl-tile big rv" style="--tile-bg:#131418">{mark("#0082FC")}<figcaption>The loader, live</figcaption></figure>
-<figure class="cl-tile rv" style="--tile-bg:#0082FC">{mark("#ffffff")}<figcaption>On Bright Blue</figcaption></figure>
-<figure class="cl-tile rv" style="--tile-bg:#ffffff;--tile-fg:#131418"><span class="cl-load">{mark("#0082FC")}Loading your wallet</span><figcaption>In the app</figcaption></figure>
+<figure class="cl-tile rv" style="--tile-bg:#0082FC">{mark("#ffffff", True)}<figcaption>On Bright Blue</figcaption></figure>
+<figure class="cl-tile rv" style="--tile-bg:#ffffff;--tile-fg:#131418">{mark("#0082FC", True)}<figcaption>On white</figcaption></figure>
 </div>
 <div class="cs-loaders-foot"><p>The mark is a letter C built from two arrows, for money moving both ways. The guidelines below set out the logo, colour and type; the loader puts the mark to work: the arrows nudge apart, then the mark turns half a circle so they swap places. The mark reads the same upside down, so the loop never jumps.</p><button type="button" class="btn btn-ghost btn-sm" data-anim-toggle aria-pressed="false">Pause animation</button></div>
 </div>

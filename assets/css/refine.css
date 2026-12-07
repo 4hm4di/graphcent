@@ -1432,6 +1432,7 @@ body.menu .wa-wrap{opacity:0;pointer-events:none}
 .cl-load{display:inline-flex;align-items:center;gap:.6em;font-weight:500;font-size:clamp(1rem,1.4vw,1.2rem)}
 .cl-load .cl-mark{width:1.15em}
 .cl-mark .s,.cl-mark .t,.cl-mark .b{transform-box:view-box;transform-origin:50% 50%}
+.cl-mark.still *{animation:none!important}
 .cl-mark .s{animation:cl-spin 1s cubic-bezier(.65,0,.25,1) infinite}
 .cl-mark .t{animation:cl-top 1s ease-in-out infinite}
 .cl-mark .b{animation:cl-bottom 1s ease-in-out infinite}
@@ -1440,7 +1441,7 @@ body.menu .wa-wrap{opacity:0;pointer-events:none}
 @keyframes cl-bottom{0%,12%,34%,100%{transform:translate(0,0)}22%{transform:translate(-5px,4px)}}
 @keyframes cl-pulse{50%{opacity:.45}}
 [data-anim].is-paused .cl-mark *{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.cl-mark{animation:cl-pulse 1.4s ease-in-out infinite}.cl-mark *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cl-mark:not(.still){animation:cl-pulse 1.4s ease-in-out infinite}.cl-mark *{animation:none!important}
   [data-anim].is-paused .cl-mark{animation-play-state:paused}}
 .cs-loaders-foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:clamp(14px,1.6vw,20px)}
 .cs-loaders-foot p{color:var(--txt-2);max-width:62ch;font-size:.95rem}
