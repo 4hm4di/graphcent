@@ -17,7 +17,7 @@
 
 ## Case studies
 
-- [Cashless](https://graphcent.com/work/cashless/): UI/UX Design & Frontend. A fintech app for Nigeria: naira, dollars and stablecoins in one account. Designed end to end, with the web app frontend and landing page built by us.
+- [Cashless](https://graphcent.com/work/cashless/): Brand Identity & UI/UX. A fintech app for Nigeria: naira, dollars and stablecoins in one account. The brand and the product, designed end to end, with the web app and landing page built by us.
 - [AMEA](https://graphcent.com/work/amea/): Website Design & Development. The old site was down. We rebuilt amea.ng end to end, from frontend development to the forms and email behind it.
 - [OneMajlis](https://graphcent.com/work/onemajlis/): UI/UX Design & Rebranding. A halal community platform, rebranded and designed end to end: a dome and three figures, and the product at onemajlis.com.
 - [Pegasus Interiors](https://graphcent.com/work/pegasus-interiors/): Brand Identity. They liked their logo but wanted something better. We built them a brand: a symbol that works at any size, an emblem, colour and stationery.

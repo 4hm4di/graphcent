@@ -27,6 +27,29 @@ APP = [('login', 'Sign in'), ('home', 'Naira account'), ('home-usd', 'Dollar acc
 WEB = [('dashboard', 'Dashboard'), ('dashboard-dark', 'Dashboard, dark mode'), ('cards', 'Dollar cards'),
        ('wallet', 'Stablecoin wallet'), ('transactions', 'Transactions'), ('transfer', 'Send money'), ('rewards', 'Rewards')]
 DEVICES = [('desktop', 'Desktop'), ('tablet', 'Tablet'), ('mobile', 'Mobile')]
+# brand identity pages (rendered from the identity PDF); wide = full row
+BRAND = [('02-concept', 'Concept: a geometric letter C made of two arrows that swap and exchange', True),
+         ('03-mark-mono', 'The mark in black on white and white on black', False),
+         ('04-mark-blue', 'The mark in Bright Blue on Deep Neutral Black', False),
+         ('05-logo-dark', 'The Cashless logo on Deep Neutral Black', False),
+         ('06-logo-light', 'The Cashless logo on white', False),
+         ('07-colours-primary', 'Primary colours: Bright Blue #0082FC and Deep Neutral Black #131418', False),
+         ('08-colours-secondary', 'Secondary and accent colours: soft light grey, gold, vibrant green and soft red', False)]
+# the two arrows of the mark (from the logo file), viewBox 0 0 65.48 86.16
+TOP = '65.48 8.25 65.48 40.84 56.47 35.53 23.86 16.3 0 30.37 0 19.9 14.99 11.06 23.86 5.84 32.73 11.06 56.47 25.07 56.47 13.4 42.62 5.23 51.49 0 56.47 2.94 65.48 8.25'
+BOTTOM = '0 77.91 0 45.31 9.01 50.63 41.63 69.86 65.48 55.79 65.48 66.25 50.5 75.09 41.63 80.32 32.75 75.09 9.01 61.09 9.01 72.75 22.86 80.92 13.99 86.16 9.01 83.22 0 77.91'
+
+
+def mark(color):
+    return (f'<svg class="cl-mark" viewBox="0 0 65.48 86.16" aria-hidden="true"><g class="s">'
+            f'<polygon class="t" points="{TOP}" fill="{color}"/><polygon class="b" points="{BOTTOM}" fill="{color}"/></g></svg>')
+
+
+def brand():
+    figs = ''.join(f'<figure class="{"wide " if wide else ""}rv">{img(f"{REL}/brand/{f}.webp", f"Cashless brand identity: {alt}")}</figure>'
+                   for f, alt, wide in BRAND)
+    return f'<div class="cs-brand">{figs}</div>'
+
 
 
 def img(path, alt, cls='', eager=False, extra=''):
@@ -77,14 +100,15 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 
 <section class="sect"><div class="wrap"><div class="split">
 <div class="rv" style="display:grid;gap:clamp(28px,3.6vw,52px)">
-<div><h2 class="ds" style="margin-bottom:14px">The brief</h2><p class="lede" style="max-width:62ch">Most Nigerians keep their money in four places: a bank app for transfers, another for dollars, an exchange for crypto and a USSD code for every recharge. Cashless puts it all in one account, and came to Graphcent for the product design, the web app frontend and the landing page.</p></div>
+<div><h2 class="ds" style="margin-bottom:14px">The brief</h2><p class="lede" style="max-width:62ch">Most Nigerians keep their money in four places: a bank app for transfers, another for dollars, an exchange for crypto and a USSD code for every recharge. Cashless puts it all in one account, and came to Graphcent for the brand, the product design, the web app frontend and the landing page.</p></div>
 <div><h2 class="ds" style="margin-bottom:14px">The approach</h2><p class="lede" style="max-width:62ch">One account, two currencies. A single switch moves the whole app between the Naira and Dollar accounts, so sending, paying bills and funding a dollar card all work the same way. The landing page uses the app&rsquo;s real components rather than pictures of them, so the site and the product can never drift apart.</p></div>
 </div>
 <div class="rv"><h3 class="small" style="margin-bottom:16px">Scope</h3><ol class="cs-scope">
-<li><i>01</i><b>App design</b><span>Every screen and the design system in Figma, from sign-up and BVN checks to cards, bills and rewards.</span></li>
-<li><i>02</i><b>Web app frontend</b><span>React and TypeScript, phone to desktop, light and dark, ready for the client&rsquo;s backend team.</span></li>
-<li><i>03</i><b>Dollar cards &amp; stablecoins</b><span>Virtual USD cards and a USDT and USDC wallet in cold storage, next to the naira.</span></li>
-<li><i>04</i><b>Landing page</b><span>Designed and built: live widgets, scroll motion and a layout for every screen size.</span></li>
+<li><i>01</i><b>Brand identity</b><span>The mark, logo, colours and a loader that animates the mark.</span></li>
+<li><i>02</i><b>App design</b><span>Every screen and the design system in Figma, from sign-up and BVN checks to cards, bills and rewards.</span></li>
+<li><i>03</i><b>Web app frontend</b><span>React and TypeScript, phone to desktop, light and dark, ready for the client&rsquo;s backend team.</span></li>
+<li><i>04</i><b>Dollar cards &amp; stablecoins</b><span>Virtual USD cards and a USDT and USDC wallet in cold storage, next to the naira.</span></li>
+<li><i>05</i><b>Landing page</b><span>Designed and built: live widgets, scroll motion and a layout for every screen size.</span></li>
 </ol></div>
 </div>
 <div class="cs-nums rv" style="margin-top:clamp(40px,6vw,88px)">
@@ -95,20 +119,33 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 </div>
 </div></section>
 
-<section class="sect dark"><div class="wrap"><div class="cs-railwrap">
-<div class="cs-head"><div><p class="eyebrow">01 &nbsp;App</p><h2 class="dm rv">EVERY NAIRA AND DOLLAR,<br>IN ONE PLACE.</h2></div>
+<section class="sect dark"><div class="wrap">
+<div class="cs-head"><div><p class="eyebrow">01 &nbsp;Brand identity</p><h2 class="dm rv">TWO ARROWS,<br>ONE LETTER C.</h2></div></div>
+<div data-anim>
+<div class="cs-loaders">
+<figure class="cl-tile big rv" style="--tile-bg:#131418">{mark("#0082FC")}<figcaption>The loader, live</figcaption></figure>
+<figure class="cl-tile rv" style="--tile-bg:#0082FC">{mark("#ffffff")}<figcaption>On Bright Blue</figcaption></figure>
+<figure class="cl-tile rv" style="--tile-bg:#ffffff;--tile-fg:#131418"><span class="cl-load">{mark("#0082FC")}Loading your wallet</span><figcaption>In the app</figcaption></figure>
+</div>
+<div class="cs-loaders-foot"><p>The mark is a letter C built from two arrows, for money moving both ways. The loader puts it to work: the arrows nudge apart, then the mark turns half a circle so they swap places. The mark reads the same upside down, so the loop never jumps.</p><button type="button" class="btn btn-ghost btn-sm" data-anim-toggle aria-pressed="false">Pause animation</button></div>
+</div>
+{brand()}
+</div></section>
+
+<section class="sect"><div class="wrap"><div class="cs-railwrap">
+<div class="cs-head"><div><p class="eyebrow">02 &nbsp;App</p><h2 class="dm rv">EVERY NAIRA AND DOLLAR,<br>IN ONE PLACE.</h2></div>
 <div class="cs-tools"><button type="button" class="cs-btn" data-prev aria-label="Previous screens">&larr;</button><button type="button" class="cs-btn" data-next aria-label="Next screens">&rarr;</button></div></div>
 {rail()}
 <div class="cs-railbar" aria-hidden="true"><i></i></div>
 </div></div></section>
 
-<section class="sect"><div class="wrap">
-<div class="cs-head"><div><p class="eyebrow">02 &nbsp;Web app</p><h2 class="dm rv">THE SAME APP,<br>ON A BIG SCREEN.</h2></div></div>
+<section class="sect dark"><div class="wrap">
+<div class="cs-head"><div><p class="eyebrow">03 &nbsp;Web app</p><h2 class="dm rv">THE SAME APP,<br>ON A BIG SCREEN.</h2></div></div>
 {viewer()}
 </div></section>
 
-<section class="sect dark"><div class="wrap"><div class="cs-devices" data-devices data-device="desktop">
-<div class="cs-head"><div><p class="eyebrow">03 &nbsp;Landing page</p><h2 class="dm rv">BUILT FROM<br>THE REAL APP.</h2></div>
+<section class="sect"><div class="wrap"><div class="cs-devices" data-devices data-device="desktop">
+<div class="cs-head"><div><p class="eyebrow">04 &nbsp;Landing page</p><h2 class="dm rv">BUILT FROM<br>THE REAL APP.</h2></div>
 <div class="cs-tools"><div class="filters" role="group" aria-label="Choose a screen size"><button type="button" data-device-btn="desktop" aria-pressed="true">Desktop</button><button type="button" data-device-btn="tablet" aria-pressed="false">Tablet</button><button type="button" data-device-btn="mobile" aria-pressed="false">Mobile</button></div></div></div>
 <div class="cs-frame"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><b></b><b></b><b></b><span>Cashless landing page</span></div>
 <div class="cs-screen" tabindex="0" role="region" aria-label="Cashless landing page preview, scroll to explore">{pages()}</div></div></div>
@@ -116,7 +153,7 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 </div></div></section>
 '''
 
-NEXT = (f'<section class="sect dark"><div class="wrap"><div class="nextproj"><span class="small">Credits &nbsp;&nbsp; Product design, frontend and landing page by Graphcent. Backend by the Cashless team.</span>'
+NEXT = (f'<section class="sect dark"><div class="wrap"><div class="nextproj"><span class="small">Credits &nbsp;&nbsp; Brand identity, product design, frontend and landing page by Graphcent. Backend by the Cashless team.</span>'
         f'<a class="tlink" href="../../work/{nxt}/index.html">Next project: {nxt_name}<span class="ar" aria-hidden="true">&rarr;</span></a></div></div></section>')
 
 f = os.path.join(ROOT, f'work/{SLUG}/index.html')
@@ -128,10 +165,10 @@ s = open(f, encoding='utf-8').read()
 # hero copy and details
 s = re.sub(r'<h1 class="dl rv">[^<]*</h1><p class="lede rv">.*?</p>',
            '<h1 class="dl rv">CASHLESS</h1><p class="lede rv">A fintech app for Nigeria: naira, dollars and stablecoins in one account. '
-           'We designed the product, built the web app frontend and designed and built the landing page.</p>', s, count=1, flags=re.S)
-facts = [('Client', 'Cashless'), ('Category', 'Fintech product design'),
-         ('Scope', 'App, web app, landing page'),
-         ('Services', 'UI/UX Design, App Design, Design System, Frontend Development, Landing Page')]
+           'We designed the brand and the product, built the web app frontend and designed and built the landing page.</p>', s, count=1, flags=re.S)
+facts = [('Client', 'Cashless'), ('Category', 'Fintech brand & product'),
+         ('Scope', 'Brand, app, web app, landing page'),
+         ('Services', 'Brand Identity, UI/UX Design, App Design, Design System, Frontend Development, Landing Page')]
 fh = ''.join(f'<div class="fact"><div class="k">{k}</div><div class="v">{esc(v)}</div></div>' for k, v in facts)
 s = re.sub(r'<div class="facts phero-facts rv" data-n="\d">.*?</div></div></div></section>',
            f'<div class="facts phero-facts rv" data-n="4">{fh}</div></div></section>', s, count=1, flags=re.S)
@@ -143,9 +180,9 @@ c = s.index('</section>', b) + len('</section>')
 s = s[:a] + '\n' + SECTIONS + NEXT + s[c:]
 
 # head: title and description (seo.py fills canonical, images and structured data)
-title = 'Cashless: Fintech App, Web App and Landing Page: Graphcent'
-desc = ('Cashless: naira, dollars and stablecoins in one account. Product design, web app '
-        'frontend and landing page by Graphcent, Kano.')
+title = 'Cashless: Brand Identity, Fintech App and Landing Page: Graphcent'
+desc = ('Cashless: naira, dollars and stablecoins in one account. Brand identity, product design, '
+        'web app frontend and landing page by Graphcent, Kano.')
 s = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', s, count=1)
 for prop in ('og:title', 'twitter:title'):
     s = re.sub(rf'(<meta (?:property|name)="{prop}" content=")[^"]*', rf'\g<1>{esc(title)}', s)

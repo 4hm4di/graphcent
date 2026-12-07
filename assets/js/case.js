@@ -401,7 +401,19 @@
     });
   }
 
-  function init() { embeds(); sets(); rails(); viewers(); devices(); live(); flow(); compare(); logolab(); scale(); swatches(); paint(); typetest(); }
+  /* 14. Pause looping animations  [data-anim-toggle] pauses the nearest [data-anim] block (WCAG 2.2.2) */
+  function animToggles() {
+    $$('[data-anim-toggle]').forEach(function (b) {
+      var host = b.closest('[data-anim]'); if (!host) return;
+      b.addEventListener('click', function () {
+        var paused = host.classList.toggle('is-paused');
+        b.setAttribute('aria-pressed', String(paused));
+        b.textContent = paused ? 'Play animation' : 'Pause animation';
+      });
+    });
+  }
+
+  function init() { animToggles(); embeds(); sets(); rails(); viewers(); devices(); live(); flow(); compare(); logolab(); scale(); swatches(); paint(); typetest(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

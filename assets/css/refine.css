@@ -1419,3 +1419,37 @@ body.menu .wa-wrap{opacity:0;pointer-events:none}
 @media (max-width:599px){.cd-embed iframe{height:640px}}
 .cd-note{margin-top:16px;color:var(--grey);font-size:15px}
 .cd-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- brand: animated logo loader + identity pages (Cashless) ---------- */
+.cs-loaders{display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:minmax(0,1fr)}
+.cl-tile{position:relative;display:grid;place-items:center;margin:0;min-height:clamp(220px,30vw,300px);
+  background:var(--tile-bg,#131418);color:var(--tile-fg,#fff);overflow:hidden}
+.cl-tile.big{min-height:clamp(320px,46vw,560px)}
+.cl-tile figcaption{position:absolute;left:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);bottom:clamp(12px,1.4vw,18px);
+  font-size:var(--meta);letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.cl-mark{width:clamp(56px,7vw,92px);height:auto;overflow:visible}
+.cl-tile.big .cl-mark{width:clamp(96px,13vw,172px)}
+.cl-load{display:inline-flex;align-items:center;gap:.6em;font-weight:500;font-size:clamp(1rem,1.4vw,1.2rem)}
+.cl-load .cl-mark{width:1.15em}
+.cl-mark .s,.cl-mark .t,.cl-mark .b{transform-box:view-box;transform-origin:50% 50%}
+.cl-mark .s{animation:cl-spin 1s cubic-bezier(.65,0,.25,1) infinite}
+.cl-mark .t{animation:cl-top 1s ease-in-out infinite}
+.cl-mark .b{animation:cl-bottom 1s ease-in-out infinite}
+@keyframes cl-spin{0%,38%{transform:rotate(0)}62%,100%{transform:rotate(180deg)}}
+@keyframes cl-top{0%,12%,34%,100%{transform:translate(0,0)}22%{transform:translate(5px,-4px)}}
+@keyframes cl-bottom{0%,12%,34%,100%{transform:translate(0,0)}22%{transform:translate(-5px,4px)}}
+@keyframes cl-pulse{50%{opacity:.45}}
+[data-anim].is-paused .cl-mark *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cl-mark{animation:cl-pulse 1.4s ease-in-out infinite}.cl-mark *{animation:none!important}
+  [data-anim].is-paused .cl-mark{animation-play-state:paused}}
+.cs-loaders-foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:clamp(14px,1.6vw,20px)}
+.cs-loaders-foot p{color:var(--txt-2);max-width:62ch;font-size:.95rem}
+.cs-brand{display:grid;gap:clamp(12px,1.6vw,20px);grid-template-columns:minmax(0,1fr);margin-top:clamp(36px,5vw,72px)}
+.cs-brand figure{margin:0}
+.cs-brand img{display:block;width:100%;height:auto}
+@media (min-width:760px){
+  .cs-loaders{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .cs-loaders .big{grid-row:span 2}
+  .cs-brand{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-brand .wide{grid-column:1/-1}
+}
