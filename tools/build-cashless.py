@@ -28,13 +28,15 @@ WEB = [('dashboard', 'Dashboard'), ('dashboard-dark', 'Dashboard, dark mode'), (
        ('wallet', 'Stablecoin wallet'), ('transactions', 'Transactions'), ('transfer', 'Send money'), ('rewards', 'Rewards')]
 DEVICES = [('desktop', 'Desktop'), ('tablet', 'Tablet'), ('mobile', 'Mobile')]
 # brand identity pages (rendered from the identity PDF); wide = full row
-BRAND = [('02-concept', 'Concept: a geometric letter C made of two arrows that swap and exchange', True),
-         ('03-mark-mono', 'The mark in black on white and white on black', False),
-         ('04-mark-blue', 'The mark in Bright Blue on Deep Neutral Black', False),
-         ('05-logo-dark', 'The Cashless logo on Deep Neutral Black', False),
-         ('06-logo-light', 'The Cashless logo on white', False),
-         ('07-colours-primary', 'Primary colours: Bright Blue #0082FC and Deep Neutral Black #131418', False),
-         ('08-colours-secondary', 'Secondary and accent colours: soft light grey, gold, vibrant green and soft red', False)]
+BRAND = [('01-cover', 'Brand guidelines cover: the Cashless logo on Deep Neutral Black', True),
+         ('04-mark', 'The mark: a letter C made of two arrows', False),
+         ('05-mark-versions', 'Mark versions: primary, dark, reversed and mono', False),
+         ('06-logo', 'The logo on light and dark backgrounds', False),
+         ('07-clear-space', 'Clear space and minimum size', False),
+         ('08-misuse', 'Logo misuse: do not stretch, recolour, rotate or place on low contrast', False),
+         ('09-colour', 'Colour: Bright Blue, Deep Neutral Black and the secondary colours', False),
+         ('10-typography', 'Typography: Inter, with the type hierarchy', False),
+         ('12-in-use', 'In use: the app icon and the app', False)]
 # the two arrows of the mark (from the logo file), viewBox 0 0 65.48 86.16
 TOP = '65.48 8.25 65.48 40.84 56.47 35.53 23.86 16.3 0 30.37 0 19.9 14.99 11.06 23.86 5.84 32.73 11.06 56.47 25.07 56.47 13.4 42.62 5.23 51.49 0 56.47 2.94 65.48 8.25'
 BOTTOM = '0 77.91 0 45.31 9.01 50.63 41.63 69.86 65.48 55.79 65.48 66.25 50.5 75.09 41.63 80.32 32.75 75.09 9.01 61.09 9.01 72.75 22.86 80.92 13.99 86.16 9.01 83.22 0 77.91'
@@ -127,7 +129,7 @@ SECTIONS = f'''<section class="cs-hero"><div class="wrap"><div class="proj"><div
 <figure class="cl-tile rv" style="--tile-bg:#0082FC">{mark("#ffffff")}<figcaption>On Bright Blue</figcaption></figure>
 <figure class="cl-tile rv" style="--tile-bg:#ffffff;--tile-fg:#131418"><span class="cl-load">{mark("#0082FC")}Loading your wallet</span><figcaption>In the app</figcaption></figure>
 </div>
-<div class="cs-loaders-foot"><p>The mark is a letter C built from two arrows, for money moving both ways. The loader puts it to work: the arrows nudge apart, then the mark turns half a circle so they swap places. The mark reads the same upside down, so the loop never jumps.</p><button type="button" class="btn btn-ghost btn-sm" data-anim-toggle aria-pressed="false">Pause animation</button></div>
+<div class="cs-loaders-foot"><p>The mark is a letter C built from two arrows, for money moving both ways. The guidelines below set out the logo, colour and type; the loader puts the mark to work: the arrows nudge apart, then the mark turns half a circle so they swap places. The mark reads the same upside down, so the loop never jumps.</p><button type="button" class="btn btn-ghost btn-sm" data-anim-toggle aria-pressed="false">Pause animation</button></div>
 </div>
 {brand()}
 </div></section>
