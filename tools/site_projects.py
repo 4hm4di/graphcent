@@ -3,7 +3,7 @@
 next-project chain. Unlaunched projects stay out of this list (and out of the repo).
 """
 
-ORDER = ['aiff-26', 'wataniya', 'amea', 'onemajlis', 'pegasus-interiors', 'colorwaves', 'ajyad', 'i-mac-academy', 'onims',
+ORDER = ['aiff-26', 'wataniya', 'cashless', 'amea', 'onemajlis', 'pegasus-interiors', 'colorwaves', 'ajyad', 'i-mac-academy', 'onims',
          'reclaim-and-renew', 'dreams-pharmacy', 'gurasar']
 
 CARDS = {
@@ -15,6 +15,10 @@ CARDS = {
                      chips=['UI/UX Design', 'App Design', 'Dashboard Design'],
                      desc='A system UI revamp, end to end: the customer and rider apps, the distributor dashboards and admin console, and the landing page.',
                      alt='The Wataniya landing page: Run your distribution network on Wataniya, with the operations dashboard'),
+    'cashless': dict(name='Cashless', rt='UI/UX Design &amp; Frontend', year='2026', filter='ui-ux',
+                     chips=['UI/UX Design', 'App Design', 'Frontend Development'],
+                     desc='A fintech app for Nigeria: naira, dollars and stablecoins in one account. Designed end to end, with the web app frontend and landing page built by us.',
+                     alt='The Cashless web app dashboard with the Dollar account and dollar cards on two phones'),
     'amea': dict(name='AMEA', rt='Website Design &amp; Development', year='', filter='web-design',
                  chips=['Web Design', 'Frontend Development', 'Forms &amp; Email'],
                  desc='The old site was down. We rebuilt amea.ng end to end, from frontend development to the forms and email behind it.',
