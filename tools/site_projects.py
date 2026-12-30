@@ -3,7 +3,7 @@
 next-project chain. Unlaunched projects stay out of this list (and out of the repo).
 """
 
-ORDER = ['aiff-26', 'wataniya', 'cashless', 'amea', 'onemajlis', 'pegasus-interiors', 'colorwaves', 'ajyad', 'i-mac-academy', 'onims',
+ORDER = ['aiff-26', 'statelode', 'wataniya', 'cashless', 'amea', 'onemajlis', 'pegasus-interiors', 'colorwaves', 'ajyad', 'i-mac-academy', 'onims',
          'reclaim-and-renew', 'dreams-pharmacy', 'gurasar']
 
 CARDS = {
@@ -11,6 +11,10 @@ CARDS = {
                     chips=['Creative Direction', 'Event Branding', 'Print Consultation'],
                     desc='Arewa Islamic Finance Forum 2026: the full visual presence of a five-day forum, from the social campaign to the stage, the venue and every printed piece.',
                     alt='The AIFF \u201926 agenda booklet on green: the Agenda cover and the thank-you back page'),
+    'statelode': dict(name='StateLode', rt='Brand Identity', year='2026', filter='brand-identity',
+                      chips=['Brand Identity', 'Logo Design', 'Brand Guidelines'],
+                      desc='A task board for teams and AI coding agents. The brand: a gold vein through the rock, the shared state every agent picks up. Live at statelode.dev.',
+                      alt='The StateLode logo and gold vein on a conference stage screen'),
     'wataniya': dict(name='Wataniya', rt='UI/UX Design', year='2026', filter='ui-ux',
                      chips=['UI/UX Design', 'App Design', 'Dashboard Design'],
                      desc='A system UI revamp, end to end: the customer and rider apps, the distributor dashboards and admin console, and the landing page.',

@@ -52,6 +52,8 @@ window.GC = (function () {
   const PROJECTS = [
     { slug: 'aiff-26', name: 'AIFF ’26', category: 'Event Branding', filter: 'event-branding', year: '2026',
       summary: 'Arewa Islamic Finance Forum 2026: the full visual presence of a five-day forum, from the social campaign to the stage, the venue and every printed piece.' },
+    { slug: 'statelode', name: 'StateLode', category: 'Brand Identity', filter: 'brand-identity', year: '2026',
+      summary: 'A task board for teams and AI coding agents. The brand: a gold vein through the rock, the shared state every agent picks up. Live at statelode.dev.' },
     { slug: 'wataniya', name: 'Wataniya', category: 'UI/UX Design', filter: 'ui-ux', year: '2026',
       summary: 'A system UI revamp, end to end: the customer and rider apps, the distributor dashboards and admin console, and the landing page.' },
     { slug: 'cashless', name: 'Cashless', category: 'Brand Identity & UI/UX', filter: 'ui-ux', year: '2026',

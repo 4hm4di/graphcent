@@ -14,7 +14,7 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 ONLY = set(sys.argv[2:])
 esc = lambda t: html.escape(t, quote=True)
 GOOGLE = {'Inter': 'Inter:wght@400;600', 'DM Sans': 'DM+Sans:wght@400;600', 'Outfit': 'Outfit:wght@400;600',
-          'Cabin': 'Cabin:wght@400;600', 'Grand Hotel': 'Grand+Hotel'}
+          'Cabin': 'Cabin:wght@400;600', 'Grand Hotel': 'Grand+Hotel', 'Instrument Sans': 'Instrument+Sans:wght@400;600'}
 
 
 def size(rel):
@@ -86,12 +86,26 @@ def build(P):
     def section(inner, i):
         return f'<section class="sect {tone[i % 2]}"><div class="wrap">{inner}</div></section>'
     k = 0
+    # the client's own site, embedded live (built by their team on the brand)
+    if P.get('live_embed'):
+        LE = P['live_embed']; host = P['live'].split('//')[1].rstrip('/')
+        poster = f'<img class="cs-poster" src="{REL}/poster-desktop.webp" alt="" loading="lazy" decoding="async" width="{size(REL + "/poster-desktop.webp")[0]}" height="{size(REL + "/poster-desktop.webp")[1]}">' if os.path.exists(os.path.join(ROOT, f'assets/projects/{slug}/poster-desktop.webp')) else ''
+        pick = ''.join(f'<button type="button" data-live-page="{esc(u)}" aria-pressed="{str(i == 0).lower()}">{esc(t)}</button>' for i, (t, u) in enumerate(LE['pages']))
+        parts.append(section(
+            f'<div class="cs-live cs-devices" data-live data-device="desktop"><div class="cs-head"><div><p class="eyebrow">{num()} &nbsp;{esc(LE.get("eyebrow", "Live site"))}</p><h2 class="dm rv">{LE["title"]}</h2></div>'
+            f'<div class="cs-tools"><div class="filters" role="group" aria-label="Choose a screen size"><button type="button" data-device-btn="desktop" aria-pressed="true">Desktop</button><button type="button" data-device-btn="tablet" aria-pressed="false">Tablet</button><button type="button" data-device-btn="mobile" aria-pressed="false">Mobile</button></div></div></div>'
+            f'<p class="lede rv" style="max-width:62ch;margin-bottom:clamp(22px,3vw,36px)">{LE["lede"]}</p>'
+            f'<div class="cs-frame"><div class="cs-browser"><div class="cs-bar"><b aria-hidden="true"></b><b aria-hidden="true"></b><b aria-hidden="true"></b><span>{esc(host)}</span><a href="{esc(P["live"])}" target="_blank" rel="noopener">Open <span aria-hidden="true">&#8599;</span></a></div>'
+            f'<div class="cs-viewport">{poster}<iframe src="{esc(LE["pages"][0][1])}" title="{esc(LE.get("frame_title", name + " website, live at " + host))}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>'
+            + (f'<div class="cs-pages-pick" role="group" aria-label="Choose a page">{pick}</div>' if len(LE['pages']) > 1 else '')
+            + (f'<p class="small" style="margin-top:clamp(18px,2.4vw,28px);opacity:.75">{LE["note"]}</p>' if LE.get('note') else '')
+            + '</div>', k)); k += 1
     # the product (OneMajlis)
     if P.get('product'):
         shots = ''.join(f'<figure class="pj-shot rv"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><b></b><b></b><b></b><span>{esc(P["live"].split("//")[1])}</span></div>'
                         f'{img(f"{REL}/product/{f}.webp", alt)}</div></figure>' for f, alt in P['product'])
         parts.append(section(f'<div class="cs-head"><div><p class="eyebrow">{num()} &nbsp;The product</p><h2 class="dm rv">LIVE AT<br>{esc(P["live"].split("//")[1].replace("www.", "").upper())}.</h2></div>'
-                             f'<p class="lede rv">The product carries the brand: halal interests, companies and individuals, rewards and investment, laid out so each category is one tap away.</p></div>'
+                             f'<p class="lede rv">{P.get("product_lede", "The product carries the brand: halal interests, companies and individuals, rewards and investment, laid out so each category is one tap away.")}</p></div>'
                              f'<div class="pj-shots">{shots}</div><a class="btn btn-fill rv" style="margin-top:clamp(22px,3vw,36px)" href="{esc(P["live"])}" target="_blank" rel="noopener">VISIT THE SITE <span class="ar" aria-hidden="true">&#8599;</span></a>', k)); k += 1
     # inside the guide (viewer) + download
     btns, ims = [], []
