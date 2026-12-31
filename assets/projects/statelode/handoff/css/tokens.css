@@ -1,0 +1,116 @@
+/* StateLode tokens. Use the role names (--sl-text, --sl-live) in components; keep raw colours for artwork. */
+:root {
+  --sl-gold: #FFB000;
+  --sl-rock: #1B1024;
+  --sl-quartz: #F6F1E7;
+  --sl-deep-gold: #8A5600;
+  --sl-rock-2: #2E1D3D;
+  --sl-rock-3: #120A19;
+  --sl-quartz-2: #E3D9C6;
+  --sl-slate: #6B6472;
+  --sl-white: #FFFFFF;
+
+  --sl-font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sl-space-1: 4px;
+  --sl-space-2: 8px;
+  --sl-space-3: 12px;
+  --sl-space-4: 16px;
+  --sl-space-5: 20px;
+  --sl-space-6: 24px;
+  --sl-space-8: 32px;
+  --sl-space-10: 40px;
+  --sl-space-12: 48px;
+  --sl-space-16: 64px;
+  --sl-space-24: 96px;
+  --sl-radius-sm: 0px;
+  --sl-radius-md: 0px;
+  --sl-radius-lg: 0px;
+  --sl-radius-full: 999px;
+  --sl-dur-fast: 120ms;
+  --sl-dur-base: 200ms;
+  --sl-dur-slow: 360ms;
+  --sl-dur-flow: 1600ms;
+  --sl-ease-out: cubic-bezier(.2,.8,.2,1);
+  --sl-ease-flow: cubic-bezier(.65,0,.35,1);
+
+  color-scheme: light;
+  --sl-bg: #F6F1E7;
+  --sl-surface: #FFFFFF;
+  --sl-border: #E3D9C6;
+  --sl-text: #1B1024;
+  --sl-muted: #6B6472;
+  --sl-link: #8A5600;
+  --sl-live: #FFB000;
+  --sl-live-bg: #FFF6E0;
+  --sl-live-text: #8A5600;
+  --sl-primary: #1B1024;
+  --sl-primary-hover: #2E1D3D;
+  --sl-primary-text: #F6F1E7;
+  --sl-focus: #2458E6;
+  --sl-status-backlog: #716878;
+  --sl-status-progress: #2458E6;
+  --sl-status-review: #7A45E5;
+  --sl-status-done: #1C7F4C;
+  --sl-status-blocked: #C2321F;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sl-bg: #120A19;
+  --sl-surface: #1B1024;
+  --sl-border: #46324F;
+  --sl-text: #F6F1E7;
+  --sl-muted: #A79DB0;
+  --sl-link: #FFB000;
+  --sl-live: #FFB000;
+  --sl-live-bg: #33240F;
+  --sl-live-text: #FFB000;
+  --sl-primary: #F6F1E7;
+  --sl-primary-hover: #FFFFFF;
+  --sl-primary-text: #1B1024;
+  --sl-focus: #7FA3FF;
+  --sl-status-backlog: #A79DB0;
+  --sl-status-progress: #7FA3FF;
+  --sl-status-review: #B79BFF;
+  --sl-status-done: #5CCB91;
+  --sl-status-blocked: #FF8A78;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sl-bg: #120A19;
+    --sl-surface: #1B1024;
+    --sl-border: #46324F;
+    --sl-text: #F6F1E7;
+    --sl-muted: #A79DB0;
+    --sl-link: #FFB000;
+    --sl-live: #FFB000;
+    --sl-live-bg: #33240F;
+    --sl-live-text: #FFB000;
+    --sl-primary: #F6F1E7;
+    --sl-primary-hover: #FFFFFF;
+    --sl-primary-text: #1B1024;
+    --sl-focus: #7FA3FF;
+    --sl-status-backlog: #A79DB0;
+    --sl-status-progress: #7FA3FF;
+    --sl-status-review: #B79BFF;
+    --sl-status-done: #5CCB91;
+    --sl-status-blocked: #FF8A78;
+  }
+}
+
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/InstrumentSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Variable.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+.sl-display { font: 600 64px/68px var(--sl-font); letter-spacing: -0.025em; }
+.sl-h1 { font: 600 44px/50px var(--sl-font); letter-spacing: -0.02em; }
+.sl-h2 { font: 600 30px/38px var(--sl-font); letter-spacing: -0.015em; }
+.sl-h3 { font: 600 20px/28px var(--sl-font); letter-spacing: -0.005em; }
+.sl-body { font: 400 16px/26px var(--sl-font); letter-spacing: 0; }
+.sl-small { font: 400 14px/21px var(--sl-font); letter-spacing: 0; }
+.sl-caption { font: 500 12px/16px var(--sl-font); letter-spacing: 0; }
+.sl-code { font: 400 13px/20px var(--sl-mono); letter-spacing: 0; }
+@media (max-width: 640px) { .sl-display { font-size: 42px; line-height: 46px; } .sl-h1 { font-size: 34px; line-height: 40px; } .sl-h2 { font-size: 25px; line-height: 32px; } }

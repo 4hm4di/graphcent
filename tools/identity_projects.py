@@ -10,7 +10,7 @@ PROJECTS = [
     dict(
         slug='statelode', name='StateLode', client='StateLode', year='2026',
         category='Brand Identity', filter='brand-identity',
-        services=['Brand Identity', 'Logo Design', 'Brand Guidelines'],
+        services=['Brand Identity', 'Logo Design', 'Brand Guidelines', 'Web Handoff'],
         live='https://statelode.dev',
         lede='A task board where teams and AI coding agents share the work needed a brand as exact as the product. '
              'A developer from Nigeria, based in Saudi Arabia, came to us for it. We drew a lode: a gold vein running through the rock.',
@@ -38,6 +38,7 @@ PROJECTS = [
             pages=[('Home', 'https://statelode.dev/'), ('Docs', 'https://statelode.dev/docs/'), ('Agent setup', 'https://statelode.dev/docs/agent-setup/')],
             frame_title='The StateLode website, live at statelode.dev',
             note='Website design and development by the StateLode team. Brand identity by Graphcent.'),
+        kit='statelode',
         guide=[(1, 'Cover', 'The brand guideline, version 1.0, with the gold vein across the cover.'),
                (3, 'The idea', 'A lode is the vein of metal in the rock: the shared state everyone is digging for.'),
                (6, 'Construction', 'A 17 degree lean on every straight edge; the top and bottom pieces are one shape turned half way round.'),
@@ -47,7 +48,7 @@ PROJECTS = [
                (16, 'The vein', 'The gold strand from the logo, edge to edge, once per layout.'),
                (18, 'Icons', '64 line icons on a 24 px grid with a 1.5 px line.'),
                (20, 'Loaders', 'Flow, handoff, progress, live dot, skeleton and reveal.'),
-               (24, 'In the product', 'The board on a 48 px grid with square corners.'),
+               (24, 'In the product', 'The board, laid out on a 48 px grid.'),
                (41, 'Smart devices', 'One short message per screen: phone, watch, glasses, desk light, car, scooter and earbuds.')],
         drop=[],
         gallery=[('', 'cards', 'StateLode business cards on dark stone, Quartz front with the gold vein and Rock back', 'Business cards'),
@@ -73,7 +74,8 @@ PROJECTS = [
         hero_page=None, thumb='',
         deliverables=[('Identity', ['Logomark and wordmark', 'Logo versions for dark, light and gold', 'Small-size files', 'Seven-colour palette', 'Instrument Sans and JetBrains Mono', 'Voice and brand lines']),
                       ('Product language', ['The vein', 'Layouts and grid style', '64 line icons', 'Motion and loaders', 'Buttons and messages', 'App views and share images']),
-                      ('Brand in use', ['Screens and smart devices', 'Event booth, stage and billboard', 'Business cards and badges', 'Clothing and objects', 'Logo, web and artwork files'])],
+                      ('Brand in use', ['Screens and smart devices', 'Event booth, stage and billboard', 'Business cards and badges', 'Clothing and objects', 'Logo and artwork files']),
+                      ('Web handoff', ['Website and web app concepts', 'Six loaders', 'React components for logo, icons and loaders', 'Design tokens: CSS, JSON and Tailwind', 'Favicons, share images and avatars'])],
     ),
     dict(
         slug='onemajlis', name='OneMajlis', client='OneMajlis', year='2025',

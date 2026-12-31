@@ -204,7 +204,7 @@
           pageBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
           frame.src = b.dataset.livePage;
           var label = b.dataset.livePage.replace(/^https?:\/\//, '').replace(/\/$/, '');
-          if (url) url.textContent = label;
+          if (url && !url.hasAttribute('data-fixed')) url.textContent = label;
           if (open) open.href = b.dataset.livePage;
         });
       });

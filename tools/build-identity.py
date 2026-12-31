@@ -100,6 +100,11 @@ def build(P):
             + (f'<div class="cs-pages-pick" role="group" aria-label="Choose a page">{pick}</div>' if len(LE['pages']) > 1 else '')
             + (f'<p class="small" style="margin-top:clamp(18px,2.4vw,28px);opacity:.75">{LE["note"]}</p>' if LE.get('note') else '')
             + '</div>', k)); k += 1
+    # the web handoff, loaders and components, running live (StateLode)
+    if P.get('kit') == 'statelode':
+        import statelode_kit as SK
+        for fn in (SK.handoff, SK.loaders, lambda n: SK.components(n, ROOT)):
+            parts.append(section(fn(num()), k)); k += 1
     # the product (OneMajlis)
     if P.get('product'):
         shots = ''.join(f'<figure class="pj-shot rv"><div class="cs-browser"><div class="cs-bar" aria-hidden="true"><b></b><b></b><b></b><span>{esc(P["live"].split("//")[1])}</span></div>'
@@ -171,6 +176,11 @@ def build(P):
     fams = [GOOGLE[f] for f in dict.fromkeys([P['type'][2]]) if f in GOOGLE]
     if fams:
         page = page.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + '&amp;'.join('family=' + f for f in fams) + '&amp;display=swap">\n</head>', 1)
+    if P.get('kit'):
+        import hashlib
+        v = lambda f: hashlib.md5(open(os.path.join(ROOT, f'assets/projects/{slug}/{f}'), 'rb').read()).hexdigest()[:8]
+        page = page.replace('</head>', f'<link rel="stylesheet" href="{REL}/kit.css?v={v("kit.css")}">\n</head>', 1)
+        page = page.replace('</body>', f'<script src="{REL}/kit.js?v={v("kit.js")}" defer></script>\n</body>', 1)
     os.makedirs(os.path.join(ROOT, f'work/{slug}'), exist_ok=True)
     open(os.path.join(ROOT, f'work/{slug}/index.html'), 'w', encoding='utf-8').write(page)
     print(f'built work/{slug}/ ({sec} sections, guide {"yes" if has_pdf else "no"})')

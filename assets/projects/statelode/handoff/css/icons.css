@@ -1,0 +1,9 @@
+/* StateLode icons. Needs tokens.css. Icons take the text colour. 16 beside small text, 20 in buttons and menus, 24 alone. */
+.sl-icon { display: inline-block; width: 20px; height: 20px; flex: none; fill: none; vertical-align: -.28em; }
+.sl-icon-sm { width: 16px; height: 16px; }
+.sl-icon-lg { width: 24px; height: 24px; }
+.sl-btn-sm .sl-icon { width: 16px; height: 16px; }
+.sl-icon-live { color: var(--sl-live-text); }
+.sl-icon-error { color: var(--sl-status-blocked); }
+.sl-icon-done { color: var(--sl-status-done); }
+.sl-icon-review { color: var(--sl-status-review); }

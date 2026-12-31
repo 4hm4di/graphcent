@@ -1,0 +1,203 @@
+/* StateLode kit on the case study page: the client's own tokens, loaders and components, scoped to .slk. Corners follow statelode.dev. */
+@font-face{font-family:'JetBrains Mono';src:url('handoff/fonts/JetBrainsMono-Variable.woff2') format('woff2');font-weight:100 800;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('handoff/fonts/InstrumentSans-Variable.woff2') format('woff2');font-weight:400 700;font-display:swap}
+.slk {
+  --sl-gold: #FFB000;
+  --sl-rock: #1B1024;
+  --sl-quartz: #F6F1E7;
+  --sl-deep-gold: #8A5600;
+  --sl-rock-2: #2E1D3D;
+  --sl-rock-3: #120A19;
+  --sl-quartz-2: #E3D9C6;
+  --sl-slate: #6B6472;
+  --sl-white: #FFFFFF;
+
+  --sl-font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sl-space-1: 4px;
+  --sl-space-2: 8px;
+  --sl-space-3: 12px;
+  --sl-space-4: 16px;
+  --sl-space-5: 20px;
+  --sl-space-6: 24px;
+  --sl-space-8: 32px;
+  --sl-space-10: 40px;
+  --sl-space-12: 48px;
+  --sl-space-16: 64px;
+  --sl-space-24: 96px;
+  --sl-radius-sm: 9px;
+  --sl-radius-md: 12px;
+  --sl-radius-lg: 14px;
+  --sl-radius-full: 999px;
+  --sl-dur-fast: 120ms;
+  --sl-dur-base: 200ms;
+  --sl-dur-slow: 360ms;
+  --sl-dur-flow: 1600ms;
+  --sl-ease-out: cubic-bezier(.2,.8,.2,1);
+  --sl-ease-flow: cubic-bezier(.65,0,.35,1);
+
+  color-scheme: light;
+  --sl-bg: #F6F1E7;
+  --sl-surface: #FFFFFF;
+  --sl-border: #E3D9C6;
+  --sl-text: #1B1024;
+  --sl-muted: #6B6472;
+  --sl-link: #8A5600;
+  --sl-live: #FFB000;
+  --sl-live-bg: #FFF6E0;
+  --sl-live-text: #8A5600;
+  --sl-primary: #1B1024;
+  --sl-primary-hover: #2E1D3D;
+  --sl-primary-text: #F6F1E7;
+  --sl-focus: #2458E6;
+  --sl-status-backlog: #716878;
+  --sl-status-progress: #2458E6;
+  --sl-status-review: #7A45E5;
+  --sl-status-done: #1C7F4C;
+  --sl-status-blocked: #C2321F;
+  color-scheme: normal;
+}
+.slk[data-theme="dark"] {
+  
+  --sl-bg: #120A19;
+  --sl-surface: #1B1024;
+  --sl-border: #46324F;
+  --sl-text: #F6F1E7;
+  --sl-muted: #A79DB0;
+  --sl-link: #FFB000;
+  --sl-live: #FFB000;
+  --sl-live-bg: #33240F;
+  --sl-live-text: #FFB000;
+  --sl-primary: #F6F1E7;
+  --sl-primary-hover: #FFFFFF;
+  --sl-primary-text: #1B1024;
+  --sl-focus: #7FA3FF;
+  --sl-status-backlog: #A79DB0;
+  --sl-status-progress: #7FA3FF;
+  --sl-status-review: #B79BFF;
+  --sl-status-done: #5CCB91;
+  --sl-status-blocked: #FF8A78;
+}
+/* StateLode loaders. Needs tokens.css. Every loader has a still version for people who turn motion off. */
+
+/* 1. Flow: the main loader. The vein fills, then runs out. 40px and larger. */
+.sl-flow { display: inline-block; width: 64px; aspect-ratio: 276.4 / 208; }
+.sl-flow-rock { fill: var(--sl-text); }
+.sl-flow-bed { fill: var(--sl-gold); opacity: .22; }
+.sl-flow-vein { fill: none; stroke: var(--sl-gold); stroke-width: 90; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: sl-flow var(--sl-dur-flow) var(--sl-ease-flow) infinite; }
+@keyframes sl-flow { 0% { stroke-dashoffset: 1; } 45%, 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+
+/* 2. Handoff: small and inline, 16 to 32px. The pieces light in turn. */
+.sl-hand { display: inline-block; width: 1.5em; aspect-ratio: 276.4 / 208; vertical-align: -.2em; fill: currentColor; }
+.sl-hand path { opacity: .25; animation: sl-hand 1200ms var(--sl-ease-flow) infinite; }
+.sl-hand .sl-hand-2 { animation-delay: 160ms; }
+.sl-hand .sl-hand-3 { animation-delay: 320ms; }
+@keyframes sl-hand { 0%, 70%, 100% { opacity: .25; } 25% { opacity: 1; } }
+
+/* 3. Progress: when the amount is known. Set --value from 0 to 1. */
+.sl-progress { display: block; width: 100%; height: 40px; overflow: visible; }
+.sl-progress path { fill: none; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sl-progress-bed { stroke: var(--sl-border); }
+.sl-progress-vein { stroke: var(--sl-gold); clip-path: inset(-20px calc(100% - var(--value, 0) * 100%) -20px -4px); transition: clip-path var(--sl-dur-slow) var(--sl-ease-out); }
+
+/* 4. Live dot: an agent is working on this now. */
+.sl-live { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--sl-gold); flex: none; }
+.sl-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--sl-gold); animation: sl-live 1600ms var(--sl-ease-out) infinite; }
+@keyframes sl-live { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+
+/* 5. Skeleton: content is on its way. */
+.sl-skeleton { display: block; border-radius: var(--sl-radius-sm); background: linear-gradient(105deg, var(--sl-border) 40%, color-mix(in srgb, var(--sl-border) 45%, var(--sl-surface)) 50%, var(--sl-border) 60%) 100% 0 / 260% 100%; animation: sl-skeleton 1600ms var(--sl-ease-flow) infinite; }
+@keyframes sl-skeleton { to { background-position: 0 0; } }
+
+/* 6. Reveal: once, when the app opens. */
+.sl-reveal { overflow: visible; width: 160px; aspect-ratio: 276.4 / 208; }
+.sl-reveal .sl-flow-bed { opacity: 0; }
+.sl-reveal .sl-flow-rock { animation: sl-rock 560ms var(--sl-ease-out) both; }
+.sl-reveal .sl-flow-vein { animation: sl-vein 700ms 320ms var(--sl-ease-flow) both; }
+@keyframes sl-rock { from { opacity: 0; translate: 14px -46px; } }
+@keyframes sl-vein { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-flow-vein, .sl-reveal .sl-flow-vein { animation: none; stroke-dashoffset: 0; }
+  .sl-reveal .sl-flow-rock, .sl-skeleton, .sl-live::after { animation: none; }
+  .sl-hand path { animation: none; opacity: 1; }
+  .sl-progress-vein { transition: none; }
+}
+
+/* StateLode in-app calls: buttons, tags, toasts, banners, empty states. Needs tokens.css and loaders.css. */
+.sl-btn { --h: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--h); padding: 0 16px; border: 1px solid transparent; border-radius: var(--sl-radius-md); font: 600 13px/20px var(--sl-mono); text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--sl-dur-fast), border-color var(--sl-dur-fast), transform var(--sl-dur-fast); }
+.sl-btn:active { transform: scale(.98); }
+.sl-btn:focus-visible, .sl-toast button:focus-visible, a:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 2px; }
+.sl-btn-sm { --h: 32px; padding: 0 12px; font-size: 12px; }
+.sl-btn-primary { background: var(--sl-primary); color: var(--sl-primary-text); }
+.sl-btn-primary:hover { background: var(--sl-primary-hover); }
+.sl-btn-gold { background: var(--sl-gold); color: var(--sl-rock); }              /* one per marketing page */
+.sl-btn-gold:hover { background: #FFC03A; }
+.sl-btn-secondary { background: var(--sl-surface); border-color: var(--sl-border); color: var(--sl-text); }
+.sl-btn-secondary:hover { border-color: var(--sl-muted); }
+.sl-btn-quiet { background: transparent; color: var(--sl-text); }
+.sl-btn-quiet:hover { background: color-mix(in srgb, var(--sl-text) 8%, transparent); }
+.sl-btn-danger { background: var(--sl-status-blocked); color: var(--sl-surface); }
+.sl-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.sl-btn[aria-busy="true"] { cursor: progress; }
+
+.sl-status { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/20px var(--sl-font); color: var(--sl-text); }
+.sl-status::before { content: ""; width: 8px; height: 8px; background: var(--c); }
+.sl-status-backlog { --c: var(--sl-status-backlog); } .sl-status-progress { --c: var(--sl-status-progress); } .sl-status-review { --c: var(--sl-status-review); } .sl-status-done { --c: var(--sl-status-done); } .sl-status-blocked { --c: var(--sl-status-blocked); }
+
+.sl-card { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--sl-border); border-radius: var(--sl-radius-lg); background: var(--sl-surface); color: var(--sl-text); }
+.sl-card-title { font: 500 15px/22px var(--sl-font); }
+.sl-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 400 13px/20px var(--sl-font); color: var(--sl-muted); }
+.sl-card-live { background: var(--sl-live-bg); border-color: var(--sl-gold); }
+.sl-now { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font: 600 13px/20px var(--sl-font); color: var(--sl-live-text); }
+
+.sl-toast { display: flex; align-items: center; gap: 12px; width: min(420px, 100%); padding: 12px 12px 12px 16px; border-radius: var(--sl-radius-lg); background: var(--sl-rock); color: var(--sl-quartz); font: 400 14px/20px var(--sl-font); box-shadow: 0 8px 24px rgb(27 16 36 / .18); animation: sl-toast var(--sl-dur-slow) var(--sl-ease-out); }
+.slk[data-theme="dark"] .sl-toast { background: var(--sl-rock-2); }
+.sl-toast p { margin: 0; flex: 1; }
+.sl-toast button { min-height: 32px; padding: 0 10px; border: 0; border-radius: var(--sl-radius-sm); background: transparent; color: var(--sl-gold); font: 600 13px/20px var(--sl-mono); text-transform: uppercase; cursor: pointer; }
+.sl-toast button:hover { background: rgb(255 255 255 / .08); }
+@keyframes sl-toast { from { opacity: 0; transform: translateY(12px); } }
+
+.sl-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border: 1px solid var(--sl-border); border-radius: var(--sl-radius-lg); background: var(--sl-surface); color: var(--sl-text); font: 400 14px/21px var(--sl-font); }
+.sl-banner p { margin: 0; flex: 1 1 260px; }
+.sl-banner strong { font-weight: 600; }
+.sl-banner-live { background: var(--sl-live-bg); border-color: var(--sl-gold); }
+.sl-banner-error { border-color: var(--sl-status-blocked); }
+
+.sl-empty { display: grid; justify-items: center; gap: 8px; padding: 48px 24px; border: 1px dashed var(--sl-border); border-radius: var(--sl-radius-lg); text-align: center; color: var(--sl-muted); font: 400 15px/24px var(--sl-font); }
+.sl-empty h3 { margin: 8px 0 0; color: var(--sl-text); }
+.sl-empty p { margin: 0 0 12px; max-width: 42ch; }
+
+.sl-field { display: grid; gap: 6px; font: 500 14px/20px var(--sl-font); color: var(--sl-text); }
+.sl-field input { min-height: 40px; padding: 0 12px; border: 1px solid var(--sl-muted); border-radius: var(--sl-radius-md); background: var(--sl-surface); color: var(--sl-text); font: 400 16px/24px var(--sl-font); }
+.sl-field input:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 1px; }
+.sl-field small { font: 400 13px/18px var(--sl-font); color: var(--sl-muted); }
+
+@media (prefers-reduced-motion: reduce) { .sl-toast { animation: none; } .sl-btn { transition: none; } }
+
+
+@supports (corner-shape: squircle) { .slk { --sl-radius-sm: 14.4px; --sl-radius-md: 19.2px; --sl-radius-lg: 22.4px; } .slk .sl-btn, .slk .sl-card, .slk .sl-toast, .slk .sl-toast button, .slk .sl-banner, .slk .sl-field input, .slk .sl-skeleton, .slk-stage, .slk-cell { corner-shape: superellipse(1.79); } }
+.slk .sl-btn { --h: 44px; font: 550 15px/20px var(--sl-font); text-transform: none; padding: 0 17px; }
+.slk .sl-toast button { font: 600 14px/20px var(--sl-font); text-transform: none; }
+.slk .sl-btn[aria-busy="true"] .sl-hand { width: 1.35em; }
+.slk .sl-status::before { border-radius: 2px; }
+.sl-icon { width: 24px; height: 24px; fill: none; }
+.slk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 36px) clamp(12px, 1.4vw, 20px); }
+.slk-stage { position: relative; display: grid; place-items: center; height: clamp(210px, 20vw, 290px); padding: 28px; border-radius: 20px; background: var(--sl-surface); border: 1px solid var(--sl-border); color: var(--sl-text); font: 500 15px/22px var(--sl-font); transition: background-color .3s, border-color .3s; }
+@supports (corner-shape: squircle) { .slk-stage, .slk-cell { border-radius: 32px; } }
+.slk-grid h3 { margin: 16px 0 4px; font-size: 1.12rem; } .slk-grid p { margin: 0; color: var(--txt-2); font-size: .95rem; max-width: 34ch; }
+.slk-stage .sl-flow { width: 132px; } .slk-hand, .slk-live { display: inline-flex; align-items: center; gap: 12px; } .slk-hand .sl-hand { width: 30px; flex: none; }
+.slk-prog { display: grid; gap: 10px; width: min(100%, 270px); } .slk-prog output { font: 500 15px/20px var(--sl-mono); text-align: right; } .slk .sl-progress-vein { transition: clip-path 260ms var(--sl-ease-out); }
+.slk-live .sl-live { width: 10px; height: 10px; } .slk-skel { display: grid; gap: 12px; width: min(100%, 250px); }
+.slk-replay { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 13px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--sl-text) 10%, transparent); color: var(--sl-text); font: 550 14px/20px var(--sl-font); cursor: pointer; }
+.slk-board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .slk-wide { grid-column: 1 / -1; }
+.slk-cell { padding: clamp(20px, 2.4vw, 32px); border-radius: 20px; background: var(--sl-bg); border: 1px solid var(--sl-border); color: var(--sl-text); display: grid; gap: 16px; align-content: start; transition: background-color .3s, border-color .3s; }
+.slk-cell > h3 { margin: 0; font: 500 14px/20px var(--sl-font); letter-spacing: 0; text-transform: none; color: var(--sl-muted); }
+.slk-row { display: flex; flex-wrap: wrap; gap: 10px; } .slk-st { gap: 10px 22px; } .slk-mono { font: 500 13px/20px var(--sl-mono); }
+.slk-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 18px 8px; justify-items: center; } .slk-note { margin: 0; font: 400 14px/20px var(--sl-font); color: var(--sl-muted); }
+.slk .sl-toast { width: 100%; } .slk .sl-card-title { color: inherit; }
+.slk-list { list-style: none; margin: clamp(28px, 4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); } .slk-list li { display: flex; align-items: baseline; gap: 16px; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--border); } .slk-list b { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1; min-width: 1.5em; } .slk-list span { color: var(--txt-2); font-size: .95rem; }
+@media (max-width: 900px) { .slk-grid { grid-template-columns: 1fr 1fr; } .slk-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .slk-board, .slk-list { grid-template-columns: 1fr; } .slk-stage { height: 190px; padding: 16px; } .slk-hand > span { font-size: 13px; line-height: 18px; } .slk-stage .sl-flow { width: 96px; } }
+@media (max-width: 420px) { .slk-grid { grid-template-columns: 1fr; } }

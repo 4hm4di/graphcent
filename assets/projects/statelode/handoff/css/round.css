@@ -1,0 +1,16 @@
+/* Corners, brought in line with statelode.dev (Dec 2026): buttons 12, cards 14, panels 20. Loaded last. */
+:root { --r-btn: 12px; --r-sm: 9px; --r-card: 14px; --r-panel: 20px; }
+@supports (corner-shape: squircle) { :root { --r-btn: 19.2px; --r-sm: 14.4px; --r-card: 22.4px; --r-panel: 32px; } *, ::before, ::after { corner-shape: superellipse(1.79); } }
+.g-btn, .a-formrow input, .a-formrow select, .a-ask .o button { border-radius: var(--r-btn); }
+.g-btn::before, .g-dot, .a-day i { border-radius: 2px; }
+.g-btn-line { border-color: color-mix(in srgb, currentColor 28%, transparent); }
+.g-tab { border-radius: 0 0 var(--r-sm) var(--r-sm); margin-right: 3px; } .a-corner { border-radius: 0 0 var(--r-btn) var(--r-btn); margin-left: 6px; }
+.g-tag, .g-n { border-radius: 6px; }
+.a-filt { gap: 6px; } .a-filt button, .s-tog button { margin-left: 0; border-radius: var(--r-sm); } .s-tog { gap: 6px; }
+.g-card { border-radius: var(--r-card); overflow: hidden; } .a-tl .k button { border-radius: 7px; }
+.a-board, .a-scroll, .a-an, .a-agl, .s-ags, .s-pr, .a-f { border-radius: var(--r-panel); } .a-board, .a-an, .a-agl, .s-ags, .s-pr, .a-f { overflow: hidden; } .a-board { overflow-x: auto; border-bottom: 1px solid var(--sl-line); } .a-col { border-bottom: 0; }
+.a-ch { border-top: 1px solid var(--sl-line); margin-top: 12px; border-radius: var(--r-panel); }
+.a-ask, .s-flow li, .a-say p { border-radius: var(--r-card); } .s-flow, .s-setup .g-dots, .a-how { border-radius: var(--r-panel); }
+.g-code { border-radius: var(--r-panel); padding: 6px; } .g-code::before, .g-code::after { display: none; } .g-code > div { border-radius: var(--r-card) var(--r-card) 0 0; } .g-code pre { border-radius: 0 0 var(--r-card) var(--r-card); } .g-code button { border-radius: 8px; }
+.a-sheet { border-radius: var(--r-panel) 0 0 var(--r-panel); } .a-sheet > header button { border-left: 0; }
+.a-say button, td button { border-radius: 6px; }
