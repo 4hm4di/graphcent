@@ -15,8 +15,8 @@ PROJECTS = [
         lede='A task board where teams and AI coding agents share the work needed a brand as exact as the product. '
              'A developer from Nigeria, based in Saudi Arabia, came to us for it. We drew a lode: a gold vein running through the rock.',
         brief='StateLode is one board for a team and its AI agents. Start a task in Claude Code, finish it in Codex: the notes, '
-              'decisions and next steps stay on the task. The founder, a Nigerian developer working from Saudi Arabia, reached out '
-              'to Graphcent for the brand: a name to build on, a mark developers would trust, and a system his team could ship with.',
+              'decisions and next steps stay on the task. A Nigerian developer based in Saudi Arabia reached out '
+              'to Graphcent for the brand: a mark developers would trust, and a system the team could build with.',
         approach='A lode is the vein of metal in the rock: the part everyone is digging for. For a team working with AI agents, that vein '
                  'is the shared state. In the logo, the outer pieces are the rock and the gold strand is the state they share. Every straight '
                  'edge leans 17 degrees, and the top and bottom pieces are the same shape turned half way round. The voice is plain, exact '
@@ -57,7 +57,7 @@ PROJECTS = [
                  ('', 'booth', 'A StateLode exhibition booth at a developer conference: One board for you and your AI agents', 'Event booth'),
                  ('', 'stage', 'The StateLode logo and gold vein on a conference stage screen', 'Conference stage'),
                  ('', 'billboard', 'A digital billboard on a glass tower: Switch agents. Keep the context.', 'Billboard'),
-                 ('', 'laptop', 'A laptop showing a StateLode web page with the gold grid', 'Laptop'),
+                 ('', 'laptop', 'A laptop showing a Graphcent web concept for StateLode', 'Laptop, web concept'),
                  ('', 'lock-screen', 'A phone lock screen with StateLode task notifications', 'Lock screen'),
                  ('', 'watch', 'A smartwatch asking: Claude Code needs an answer, Yes or No', 'Smartwatch'),
                  ('', 'glasses', 'Smart glasses showing a StateLode prompt', 'Smart glasses'),
